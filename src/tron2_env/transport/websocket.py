@@ -67,6 +67,12 @@ def _validated_polling_period(value, *, name: str) -> tuple[float, float]:
     return rate, period
 
 
+def _moveh_wire_joint(head_joint: List[float]) -> List[float]:
+    # Controller >= 2.7.3 expects [yaw, pitch] only on the MoveH wire.
+    pitch, yaw = head_joint
+    return [float(yaw), float(pitch)]
+
+
 class WebsocketTransport:
     """Tron2 control via the ws://<ip>:5000 JSON protocol.
 
@@ -1593,7 +1599,7 @@ class WebsocketTransport:
             raise CommandError("head move GUID must be a non-empty string")
         return self._send_request(
             "request_moveh",
-            {"joint": joints.tolist(), "time": move_duration},
+            {"joint": _moveh_wire_joint(joints.tolist()), "time": move_duration},
             guid=guid,
         )
 
@@ -2349,7 +2355,7 @@ class WebsocketTransport:
             raise CommandError(f"expected {JointIndex.HEAD_DIM}-dim head, got {len(head_joint)}")
         if not self._send_request(
             "request_moveh",
-            {"joint": head_joint, "time": move_time},
+            {"joint": _moveh_wire_joint(head_joint), "time": move_time},
         ):
             raise CommandError("move_head send failed")
         self.logger.debug("move_head sent: %s", head_joint)

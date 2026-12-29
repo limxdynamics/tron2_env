@@ -891,7 +891,7 @@ def test_send_head_move_emits_exact_moveh_payload_and_guid(transport):
     assert len(messages) == 1
     assert messages[0]["guid"] == "head-guid"
     assert messages[0]["data"] == {
-        "joint": [0.25, -0.5],
+        "joint": [-0.5, 0.25],
         "time": 0.125,
     }
 
@@ -978,14 +978,16 @@ def test_head_response_callback_exception_is_logged_and_contained(
     assert "head response callback failed" in logged[0][0]
 
 
-def test_legacy_move_head_wire_behavior_remains_unchanged(transport):
-    result = transport.move_head([0.1, -0.2], move_time=0.75)
+def test_move_head_sends_yaw_pitch_without_mutating_init_head(transport):
+    init_head = [1.0467, -0.0139998]
+    result = transport.move_head(init_head, move_time=0.75)
 
+    assert init_head == [1.0467, -0.0139998]
     assert result is None
     messages = _sent_messages("request_moveh")
     assert len(messages) == 1
     assert messages[0]["data"] == {
-        "joint": [0.1, -0.2],
+        "joint": [-0.0139998, 1.0467],
         "time": 0.75,
     }
 

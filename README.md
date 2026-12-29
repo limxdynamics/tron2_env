@@ -129,6 +129,11 @@ The printed path should point to `../tron2_env/src/tron2_env/__init__.py`.
 
 ## Real-Robot Usage
 
+> **Head control:** WebSocket MoveH requires controller 2.7.3 or later. Keep `init_head`
+> and head actions in `[pitch, yaw]` (radians). The transport sends `[yaw, pitch]`.
+> Undo any manual YAML swap before startup. For older controllers, disable both
+> head initialization (`init_head: null`) and head actions.
+
 The following example connects to the configured robot and may send commands.
 Only run it in an authorised environment with the normal robot bring-up and
 emergency-stop procedures in place.
@@ -186,7 +191,7 @@ python examples/replay_data.py \
 | `robot_ip` | TRON2 robot WebSocket controller address. |
 | `port` | Robot controller WebSocket port. |
 | `init_joints` | Optional 14-value arm initialization pose. |
-| `init_head` | Optional 2-value head initialization pose. |
+| `init_head` | Optional head initialization pose in radians, `[pitch, yaw]`. |
 | `init_ee_z_min` | Minimum end-effector Z height before initialization routes through the intermediate joint pose; set to `None` to disable this check. |
 | `state_queue_maxlen` | Robot state feedback queue length. |
 | `polling_rate` | Robot state polling rate. |

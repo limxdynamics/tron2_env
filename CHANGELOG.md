@@ -7,6 +7,13 @@ and this project intends to use [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Send WebSocket `request_moveh` joints as `[yaw, pitch]` for controller 2.7.3+
+  during initialization and scheduled moves. Restore any manually swapped
+  `init_head` to `[pitch, yaw]` before use. Older controllers are not supported
+  for MoveH by this release.
+
 ## [0.1.0] - 2026-09-22
 
 ### Added

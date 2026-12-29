@@ -124,6 +124,11 @@ PYTHONPATH="$(cd ../tron2_env/src && pwd)" uv run python -c "import tron2_env; p
 
 ## 真机用法
 
+> **头部控制：** 当前版本的 WebSocket MoveH 适用于主控 2.7.3 及以上版本。
+> `init_head` 和头部动作仍按 `[pitch, yaw]`（弧度）填写，发送时由通信层转换为 `[yaw, pitch]`。
+> 如果之前手动对调过 YAML，请在启动前恢复原顺序。旧版主控请同时关闭头部初始化
+> （`init_head: null`）和头部动作控制。
+
 以下示例会连接配置的机器人，并可能发送指令。只能在已授权环境中运行，并应遵循
 正常的机器人初始化和急停流程。
 
@@ -179,7 +184,7 @@ python examples/replay_data.py \
 | `robot_ip` | TRON2 机器人 WebSocket 控制器地址。 |
 | `port` | 机器人控制器 WebSocket 端口。 |
 | `init_joints` | 可选 14 维双臂初始化姿态。 |
-| `init_head` | 可选 2 维头部初始化姿态。 |
+| `init_head` | 可选头部初始化姿态，顺序为 `[pitch, yaw]`，单位为弧度。 |
 | `init_ee_z_min` | 初始化前的末端 Z 高度下限；低于该值时先经过中间关节姿态，设为 `None` 可禁用此检查。 |
 | `state_queue_maxlen` | 机器人状态反馈队列长度。 |
 | `polling_rate` | 机器人状态轮询频率。 |
